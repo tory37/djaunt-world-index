@@ -1,7 +1,7 @@
 {
-  "name": "Djaunt World",
-  "short_name": "Djaunt World",
-  "description": "Index of everything Djaunt: tools, sites, and repos.",
+  "name": "Djaunt",
+  "short_name": "Djaunt",
+  "description": "Apps, music, software tools, and guides from Djaunt, all made by one person.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

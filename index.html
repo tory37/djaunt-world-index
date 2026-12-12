@@ -3,506 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Djaunt World</title>
-<meta name="description" content="Index of everything Djaunt: tools, sites, and repos.">
+<title>Djaunt: apps, music, software tools, and guides</title>
+<meta name="description" content="Apps, music, software tools, and guides from Djaunt, all made by one person.">
+<link rel="canonical" href="https://djaunt.com/">
+<link rel="manifest" href="/manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Djaunt">
+<meta property="og:title" content="Djaunt: apps, music, software tools, and guides">
+<meta property="og:description" content="Apps, music, software tools, and guides from Djaunt, all made by one person.">
+<meta property="og:url" content="https://djaunt.com/">
+<meta property="og:image" content="https://djaunt.com/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0C0A">
 <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/tory37/djaunt-branding@main/brand/favicon/favicon.svg">
 <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/tory37/djaunt-branding@main/brand/favicon/apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0D0C0A">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tory37/djaunt-branding@main/brand/fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tory37/djaunt-branding@main/brand/tokens/tokens.css">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--dj-bg);
-    color: var(--dj-text);
-    font-family: var(--dj-font-body);
-    line-height: var(--dj-leading-body);
-  }
-  .bg-mark {
-    position: fixed;
-    top: -12%;
-    right: -10%;
-    width: 620px;
-    max-width: 70vw;
-    height: auto;
-    opacity: 0.05;
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-  }
-  .wrap {
-    position: relative;
-    z-index: 1;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: var(--dj-space-8) var(--dj-space-4) var(--dj-space-9);
-  }
-  header {
-    display: flex;
-    align-items: center;
-    gap: var(--dj-space-3);
-    margin-bottom: var(--dj-space-9);
-    padding-bottom: var(--dj-space-5);
-    border-bottom: var(--dj-border-width) solid var(--dj-border);
-  }
-  header img {
-    height: 36px;
-    width: auto;
-  }
-  .eyebrow {
-    font-family: var(--dj-font-mono);
-    font-size: var(--dj-text-xs);
-    letter-spacing: var(--dj-tracking-label);
-    text-transform: uppercase;
-    color: var(--dj-accent);
-    margin: 0 0 var(--dj-space-2);
-  }
-  h1 {
-    font-family: var(--dj-font-display);
-    font-weight: 700;
-    letter-spacing: var(--dj-tracking-display);
-    font-size: clamp(var(--dj-text-3xl), 4vw + 1rem, var(--dj-text-5xl));
-    line-height: var(--dj-leading-tight);
-    margin: 0 0 var(--dj-space-3);
-  }
-  .lede {
-    color: var(--dj-text-muted);
-    max-width: 60ch;
-    margin: 0 0 var(--dj-space-8);
-    font-size: var(--dj-text-lg);
-  }
-  h2 {
-    display: flex;
-    align-items: baseline;
-    gap: var(--dj-space-3);
-    font-family: var(--dj-font-display);
-    font-weight: 600;
-    letter-spacing: var(--dj-tracking-display);
-    font-size: var(--dj-text-xl);
-    margin: 0 0 var(--dj-space-5);
-    padding-bottom: var(--dj-space-3);
-    border-bottom: var(--dj-border-width) solid var(--dj-border);
-  }
-  .h2-index {
-    font-family: var(--dj-font-mono);
-    font-weight: 400;
-    font-size: var(--dj-text-xs);
-    letter-spacing: var(--dj-tracking-label);
-    color: var(--dj-text-muted);
-  }
-  .featured {
-    --row-accent: var(--dj-accent);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--dj-space-4);
-    background: var(--dj-surface);
-    border: var(--dj-border-width) solid var(--dj-border);
-    border-left: 2px solid var(--row-accent);
-    border-radius: var(--dj-radius-sm);
-    padding: var(--dj-space-5) var(--dj-space-6);
-    margin-bottom: var(--dj-space-9);
-    transition: box-shadow var(--dj-dur-base) var(--dj-ease);
-  }
-  .featured:hover, .featured:focus-within {
-    box-shadow: 0 0 24px color-mix(in srgb, var(--row-accent) 20%, transparent);
-  }
-  .featured-main {
-    display: flex;
-    align-items: center;
-    gap: var(--dj-space-4);
-  }
-  .featured h3 {
-    font-family: var(--dj-font-display);
-    font-weight: 600;
-    font-size: var(--dj-text-lg);
-    margin: 0 0 var(--dj-space-1);
-    letter-spacing: var(--dj-tracking-display);
-  }
-  .featured p {
-    margin: 0;
-    color: var(--dj-text-muted);
-    font-size: var(--dj-text-sm);
-  }
-  .cta {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--dj-space-1);
-    font-family: var(--dj-font-mono);
-    font-size: var(--dj-text-sm);
-    letter-spacing: var(--dj-tracking-label);
-    text-transform: uppercase;
-    color: var(--dj-accent-hi);
-    text-decoration: none;
-  }
-  .cta:hover {
-    text-decoration: underline;
-  }
-  .cta:hover .cta-arrow {
-    transform: translateX(3px);
-  }
-  .cta-arrow {
-    display: inline-block;
-    transition: transform var(--dj-dur-fast) var(--dj-ease);
-  }
-  .cta:focus-visible {
-    outline: none;
-    box-shadow: var(--dj-glow);
-  }
-  section + section {
-    margin-top: var(--dj-space-8);
-  }
-  .list {
-    display: flex;
-    flex-direction: column;
-  }
-  .row {
-    --row-accent: var(--dj-accent);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--dj-space-2) var(--dj-space-6);
-    padding: var(--dj-space-5) var(--dj-space-3);
-    margin: 0 calc(var(--dj-space-3) * -1);
-    border-bottom: var(--dj-border-width) solid var(--dj-border);
-    border-radius: var(--dj-radius-sm);
-    transition: background var(--dj-dur-base) var(--dj-ease);
-  }
-  .row:hover, .row:focus-within {
-    background: var(--dj-surface);
-  }
-  .row:first-child {
-    padding-top: var(--dj-space-2);
-  }
-  .row-main {
-    flex: 1 1 380px;
-    min-width: 0;
-    display: flex;
-    gap: var(--dj-space-3);
-  }
-  .row-icon {
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--dj-radius-md);
-    transition: box-shadow var(--dj-dur-base) var(--dj-ease);
-  }
-  .row:hover .row-icon, .row:focus-within .row-icon {
-    box-shadow: 0 0 14px 1px color-mix(in srgb, var(--row-accent) 45%, transparent);
-  }
-  .row-text {
-    min-width: 0;
-  }
-  .row h3 {
-    font-family: var(--dj-font-display);
-    font-weight: 600;
-    font-size: var(--dj-text-lg);
-    margin: 0 0 var(--dj-space-1);
-    letter-spacing: var(--dj-tracking-display);
-  }
-  .row p {
-    margin: 0;
-    color: var(--dj-text-muted);
-    font-size: var(--dj-text-sm);
-    max-width: 56ch;
-  }
-  .links {
-    flex: 0 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: var(--dj-space-1);
-  }
-  .links a {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--dj-space-2);
-    color: var(--dj-text);
-    text-decoration: none;
-    font-size: var(--dj-text-sm);
-  }
-  .links a:hover, .links a:focus-visible {
-    color: var(--row-accent);
-  }
-  .links a .url {
-    border-bottom: var(--dj-border-width) solid transparent;
-    transition: border-color var(--dj-dur-fast) var(--dj-ease);
-  }
-  .links a:hover .url, .links a:focus-visible .url {
-    border-color: currentColor;
-  }
-  .links a:focus-visible {
-    outline: none;
-    box-shadow: var(--dj-glow);
-  }
-  .tag {
-    flex-shrink: 0;
-    font-family: var(--dj-font-mono);
-    font-size: var(--dj-text-xs);
-    letter-spacing: var(--dj-tracking-label);
-    text-transform: uppercase;
-    color: var(--dj-text-muted);
-    width: 4.5em;
-  }
-  .url {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  footer {
-    margin-top: var(--dj-space-9);
-    padding-top: var(--dj-space-4);
-    border-top: var(--dj-border-width) solid var(--dj-border);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--dj-space-2) var(--dj-space-4);
-    justify-content: space-between;
-    font-family: var(--dj-font-mono);
-    font-size: var(--dj-text-xs);
-    color: var(--dj-text-muted);
-    letter-spacing: var(--dj-tracking-label);
-    text-transform: uppercase;
-  }
-  footer a {
-    color: var(--dj-text-muted);
-  }
-  footer a:hover {
-    color: var(--dj-accent-hi);
-  }
-  @media (max-width: 560px) {
-    .row { align-items: flex-start; }
-    .links { flex-direction: column; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      transition-duration: 0.001ms !important;
-      animation-duration: 0.001ms !important;
-    }
-  }
-</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tory37/djaunt-branding@main/components/buttons/buttons.css">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<img class="bg-mark" src="https://cdn.jsdelivr.net/gh/tory37/djaunt-branding@main/brand/logo/djaunt-icon-gold.svg" alt="" aria-hidden="true">
+<svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+  <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="arrow-out" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+</svg>
 <div class="wrap">
-  <header>
-    <img src="https://cdn.jsdelivr.net/gh/tory37/djaunt-branding@main/brand/logo/djaunt-lockup-gold.svg" alt="Djaunt">
+  <img class="watermark" src="https://cdn.jsdelivr.net/gh/tory37/djaunt-branding@main/brand/logo/djaunt-icon-gold.svg" alt="">
+
+  <header class="site-header">
+    <a class="site-logo" href="/">
+      <img class="site-logo-icon" src="https://cdn.jsdelivr.net/gh/tory37/djaunt-branding@main/brand/logo/djaunt-icon-gold.svg" alt="">
+      <img class="site-logo-wordmark" src="https://cdn.jsdelivr.net/gh/tory37/djaunt-branding@main/brand/logo/djaunt-wordmark-bone.svg" alt="Djaunt">
+    </a>
+    <a class="site-header-link" href="https://toryh.dev/">Made by Tory Hebert</a>
   </header>
 
   <main>
-    <p class="eyebrow">Djaunt World</p>
-    <h1>Everything Djaunt, in one place.</h1>
-    <p class="lede">Music, software, and art under a single identity — an index of the sites, tools, and repos that make it up.</p>
+    <div class="intro">
+      <h1>What are you looking for?</h1>
+      <p>Djaunt is one person's apps, music, software tools, and guides. Pick a place to start.</p>
+    </div>
 
-    <section class="featured" style="--row-accent:#B0A7C9;">
-      <div class="featured-main">
-        <img class="row-icon" src="assets/icons/torydev.svg" alt="" width="40" height="40">
-        <div>
-          <p class="eyebrow">Made by</p>
-          <h3>Tory Hebert</h3>
-          <p>The person behind Djaunt. Background, work history, contact.</p>
-        </div>
-      </div>
-      <a class="cta" href="https://tory37.github.io/toryhdev">See the resume <span class="cta-arrow">&rarr;</span></a>
+    <nav aria-label="Sections">
+      <ul class="choices">
+        <li>
+          <a class="choice" href="#apps">
+            <span class="choice-name">Apps</span>
+            <span class="choice-detail">Comic reading orders, meal planning</span>
+            <span class="choice-destination">On this page</span>
+            <svg class="icon icon-down" aria-hidden="true"><use href="#arrow-down"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="choice" href="https://audio.djaunt.com/">
+            <span class="choice-name">Music</span>
+            <span class="choice-detail">Progressive metal, rock, and Christmas parodies</span>
+            <span class="choice-destination">audio.djaunt.com</span>
+            <svg class="icon icon-out" aria-hidden="true"><use href="#arrow-out"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="choice" href="#tools">
+            <span class="choice-name">Software tools</span>
+            <span class="choice-detail">For working with AI agents and web apps</span>
+            <span class="choice-destination">On this page</span>
+            <svg class="icon icon-down" aria-hidden="true"><use href="#arrow-down"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="choice" href="#guides">
+            <span class="choice-name">Guides</span>
+            <span class="choice-detail">Beans, ferments, cartooning, .hack</span>
+            <span class="choice-destination">On this page</span>
+            <svg class="icon icon-down" aria-hidden="true"><use href="#arrow-down"/></svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <section class="section" id="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title">Apps</h2>
+      <ul class="entries">
+        <li class="app">
+          <img src="/assets/icons/comicsidekick.svg" alt="" width="64" height="64">
+          <div>
+            <h3>Comic Sidekick</h3>
+            <p>DC Comics reading orders from Flashpoint to today, week by week, with a free Android app to track what you have read.</p>
+          </div>
+          <a class="dj-button dj-button-primary" href="https://comicsidekick.djaunt.com/">Open Comic Sidekick</a>
+        </li>
+        <li class="app">
+          <img src="/assets/icons/mealeo.svg" alt="" width="64" height="64">
+          <div>
+            <h3>Mealeo</h3>
+            <p>A pantry, cookbook, and shopping list in one place, with estimated macros for what you cook.</p>
+          </div>
+          <a class="dj-button" href="https://mealeo.vercel.app/">Open Mealeo</a>
+        </li>
+      </ul>
     </section>
 
-    <section>
-      <h2><span class="h2-index">01</span> Tools</h2>
-      <div class="list">
-
-        <article class="row" style="--row-accent:#7FD8F0;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/agents.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>Djaunt Dot Agents</h3>
-              <p>A portable AI agent setup — one script configures Claude Code, Gemini CLI, and Cursor CLI with a shared system prompt and skills.</p>
-            </div>
+    <section class="section" id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">Software tools</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div>
+            <h3><a href="https://tory37.github.io/djaunt-overseer/">Overseer<svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a></h3>
+            <p>Vertical tabs for Claude CLI sessions in VS Code. Find and resume any session from any repo, group them by ticket, and suspend idle ones without losing them.</p>
           </div>
-          <div class="links">
-            <a href="https://tory37.github.io/djaunt-dot-agents"><span class="tag">Site</span><span class="url">tory37.github.io/djaunt-dot-agents</span></a>
-            <a href="https://github.com/tory37/djaunt-dot-agents"><span class="tag">GitHub</span><span class="url">github.com/tory37/djaunt-dot-agents</span></a>
+          <a class="entry-source" href="https://github.com/tory37/djaunt-overseer">Source<span class="visually-hidden"> for Overseer</span></a>
+        </li>
+        <li class="entry">
+          <div>
+            <h3><a href="https://tory37.github.io/djaunt-dot-agents/">Dot Agents<svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a></h3>
+            <p>A portable AI agent setup. One script gives your AI command-line tools the same system prompt and skills on any machine.</p>
           </div>
-        </article>
-
-        <article class="row" style="--row-accent:#D4A017;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/overseer.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>Djaunt Overseer</h3>
-              <p>Vertical tabs for Claude CLI sessions in VS Code — find and resume any session from any repo, group them by ticket, and suspend idle ones without losing them.</p>
-            </div>
+          <a class="entry-source" href="https://github.com/tory37/djaunt-dot-agents">Source<span class="visually-hidden"> for Dot Agents</span></a>
+        </li>
+        <li class="entry">
+          <div>
+            <h3><a href="https://tory37.github.io/djaunt-agent-hubs/">Agent Hubs<svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a></h3>
+            <p>Live browser pages for long agent jobs, with steps, approvals, and logs. Your clicks go back to the agent.</p>
           </div>
-          <div class="links">
-            <a href="https://tory37.github.io/djaunt-overseer/"><span class="tag">Site</span><span class="url">tory37.github.io/djaunt-overseer</span></a>
-            <a href="https://github.com/tory37/djaunt-overseer"><span class="tag">GitHub</span><span class="url">github.com/tory37/djaunt-overseer</span></a>
+          <a class="entry-source" href="https://github.com/tory37/djaunt-agent-hubs">Source<span class="visually-hidden"> for Agent Hubs</span></a>
+        </li>
+        <li class="entry">
+          <div>
+            <h3><a href="https://tory37.github.io/djaunt-browser-tools/">Browser Tools<svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a></h3>
+            <p>Browser extensions for testing web apps: host swapping, query param tweaks, tab volume, and forced dark mode.</p>
           </div>
-        </article>
-
-        <article class="row" style="--row-accent:#A8E01F;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/memguard.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>Djaunt MemGuard</h3>
-              <p>Early warning for macOS memory exhaustion — watches the signals that move before the out-of-memory dialog, shows what is reclaimable, and never kills anything on its own.</p>
-            </div>
+          <a class="entry-source" href="https://github.com/tory37/djaunt-browser-tools">Source<span class="visually-hidden"> for Browser Tools</span></a>
+        </li>
+        <li class="entry">
+          <div>
+            <h3><a href="https://tory37.github.io/djaunt-memguard/">MemGuard<svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a></h3>
+            <p>An early warning before macOS runs out of memory. It shows what you can reclaim and never kills anything on its own.</p>
           </div>
-          <div class="links">
-            <a href="https://tory37.github.io/djaunt-memguard/"><span class="tag">Site</span><span class="url">tory37.github.io/djaunt-memguard</span></a>
-            <a href="https://github.com/tory37/djaunt-memguard"><span class="tag">GitHub</span><span class="url">github.com/tory37/djaunt-memguard</span></a>
-          </div>
-        </article>
-
-        <article class="row" style="--row-accent:#9B8CFF;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/browsertools.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>Djaunt Browser Tools</h3>
-              <p>Manifest V3 browser extensions for testing web apps — host swapping, query param tweaks, tab volume, forced dark mode.</p>
-            </div>
-          </div>
-          <div class="links">
-            <a href="https://tory37.github.io/djaunt-browser-tools/"><span class="tag">Site</span><span class="url">tory37.github.io/djaunt-browser-tools</span></a>
-            <a href="https://github.com/tory37/djaunt-browser-tools"><span class="tag">GitHub</span><span class="url">github.com/tory37/djaunt-browser-tools</span></a>
-          </div>
-        </article>
-
-
-        <article class="row" style="--row-accent:#FFB224;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/agenthubs.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>Djaunt Agent Hubs</h3>
-              <p>A local daemon that hosts live browser hubs for agents — steps with approval gates, checklists, tables, and logs that update live, with your clicks sent back to the agent as events.</p>
-            </div>
-          </div>
-          <div class="links">
-            <a href="https://tory37.github.io/djaunt-agent-hubs/"><span class="tag">Site</span><span class="url">tory37.github.io/djaunt-agent-hubs</span></a>
-            <a href="https://github.com/tory37/djaunt-agent-hubs"><span class="tag">GitHub</span><span class="url">github.com/tory37/djaunt-agent-hubs</span></a>
-          </div>
-        </article>
-
-      </div>
+          <a class="entry-source" href="https://github.com/tory37/djaunt-memguard">Source<span class="visually-hidden"> for MemGuard</span></a>
+        </li>
+      </ul>
     </section>
 
-    <section>
-      <h2><span class="h2-index">02</span> Apps</h2>
-      <div class="list">
-
-        <article class="row" style="--row-accent:#93A98C;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/mealeo.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>Mealeo</h3>
-              <p>Pantry, cookbook, and shopping list app, with Gemini-assisted macro estimates.</p>
-            </div>
+    <section class="section" id="guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">Guides</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div>
+            <h3><a href="https://tory37.github.io/djaunt-bean-guide/">Beans<svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a></h3>
+            <p>How to soak, cook, season, and store dried beans of any kind.</p>
           </div>
-          <div class="links">
-            <a href="https://mealeo.vercel.app/"><span class="tag">Site</span><span class="url">mealeo.vercel.app</span></a>
-            <a href="https://github.com/tory37/djaunt-cooking"><span class="tag">GitHub</span><span class="url">github.com/tory37/djaunt-cooking</span></a>
+          <a class="entry-source" href="https://github.com/tory37/djaunt-bean-guide">Source<span class="visually-hidden"> for Beans</span></a>
+        </li>
+        <li class="entry">
+          <div>
+            <h3><a href="https://tory37.github.io/djaunt-ferment-guide/">Ferments<svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a></h3>
+            <p>Vegetable ferments from sauerkraut to kimchi, with a salt calculator and a tracker that counts the days for every jar.</p>
           </div>
-        </article>
-
-      </div>
+          <a class="entry-source" href="https://github.com/tory37/djaunt-ferment-guide">Source<span class="visually-hidden"> for Ferments</span></a>
+        </li>
+        <li class="entry">
+          <div>
+            <h3><a href="https://tory37.github.io/cartoonist-drawing-curriculum/">Cartoons<svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a></h3>
+            <p>An eleven-part drawing curriculum, from rhythm and gesture through comics and digital tools.</p>
+          </div>
+          <a class="entry-source" href="https://github.com/tory37/cartoonist-drawing-curriculum">Source<span class="visually-hidden"> for Cartoons</span></a>
+        </li>
+        <li class="entry">
+          <div>
+            <h3><a href="https://tory37.github.io/dot-hack-guide/">.hack<svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></a></h3>
+            <p>The whole .hack franchise in story order, with shorter routes and the games and anime interleaved.</p>
+          </div>
+          <a class="entry-source" href="https://github.com/tory37/dot-hack-guide">Source<span class="visually-hidden"> for .hack</span></a>
+        </li>
+      </ul>
     </section>
-
-    <section>
-      <h2><span class="h2-index">03</span> Branding</h2>
-      <div class="list">
-
-        <article class="row" style="--row-accent:#D4A017;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/branding.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>Djaunt Branding</h3>
-              <p>The brand's design system — logo, color tokens, type, and guidelines every Djaunt surface builds on.</p>
-            </div>
-          </div>
-          <div class="links">
-            <a href="https://tory37.github.io/djaunt-branding/"><span class="tag">Site</span><span class="url">tory37.github.io/djaunt-branding</span></a>
-            <a href="https://github.com/tory37/djaunt-branding"><span class="tag">GitHub</span><span class="url">github.com/tory37/djaunt-branding</span></a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section>
-      <h2><span class="h2-index">04</span> Guides</h2>
-      <div class="list">
-
-        <article class="row" style="--row-accent:#FF6B2C;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/beans.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>Djaunt Beans</h3>
-              <p>A generalized, safe method for soaking, cooking, seasoning, and storing dried beans of any kind.</p>
-            </div>
-          </div>
-          <div class="links">
-            <a href="https://tory37.github.io/djaunt-bean-guide/"><span class="tag">Site</span><span class="url">tory37.github.io/djaunt-bean-guide</span></a>
-            <a href="https://github.com/tory37/djaunt-bean-guide"><span class="tag">GitHub</span><span class="url">github.com/tory37/djaunt-bean-guide</span></a>
-          </div>
-        </article>
-
-        <article class="row" style="--row-accent:#FFE9A3;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/cartoons.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>Djaunt Cartoons</h3>
-              <p>An eleven-lesson drawing curriculum, from rhythm and gesture through comics and digital tools.</p>
-            </div>
-          </div>
-          <div class="links">
-            <a href="https://tory37.github.io/cartoonist-drawing-curriculum/"><span class="tag">Site</span><span class="url">tory37.github.io/cartoonist-drawing-curriculum</span></a>
-            <a href="https://github.com/tory37/cartoonist-drawing-curriculum"><span class="tag">GitHub</span><span class="url">github.com/tory37/cartoonist-drawing-curriculum</span></a>
-          </div>
-        </article>
-
-        <article class="row" style="--row-accent:#4DE0C1;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/dothack.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>.hack Guide</h3>
-              <p>How to consume the whole .hack franchise: the full story in order, shorter cuts, the PS2 games and anime interleaved, and the extras.</p>
-            </div>
-          </div>
-          <div class="links">
-            <a href="https://tory37.github.io/dot-hack-guide/"><span class="tag">Site</span><span class="url">tory37.github.io/dot-hack-guide</span></a>
-            <a href="https://github.com/tory37/dot-hack-guide"><span class="tag">GitHub</span><span class="url">github.com/tory37/dot-hack-guide</span></a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section>
-      <h2><span class="h2-index">05</span> Music</h2>
-      <div class="list">
-
-        <article class="row" style="--row-accent:#2FB3C9;">
-          <div class="row-main">
-            <img class="row-icon" src="assets/icons/audio.svg" alt="" width="40" height="40">
-            <div class="row-text">
-              <h3>Djaunt Audio</h3>
-              <p>Solo audio engineering and production — a showcase of the acts I've written, performed, and/or produced: Djaunt, We All Perish, and Gongonzabar Farbin and the Fernando Poos.</p>
-            </div>
-          </div>
-          <div class="links">
-            <a href="https://tory37.github.io/djaunt-audio/"><span class="tag">Site</span><span class="url">tory37.github.io/djaunt-audio</span></a>
-            <a href="https://github.com/tory37/djaunt-audio"><span class="tag">GitHub</span><span class="url">github.com/tory37/djaunt-audio</span></a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <footer>
-      <span>Djaunt</span>
-      <a href="https://github.com/tory37/djaunt-branding">brand guidelines at github.com/tory37/djaunt-branding</a>
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <p>Made by <a class="maker" href="https://toryh.dev/">Tory Hebert</a></p>
+    <ul>
+      <li><a href="mailto:support@djaunt.com">support@djaunt.com</a></li>
+      <li><a href="https://github.com/tory37">GitHub</a></li>
+      <li><a href="https://tory37.github.io/djaunt-branding/">Brand guidelines</a></li>
+    </ul>
+  </footer>
 </div>
 </body>
 </html>
